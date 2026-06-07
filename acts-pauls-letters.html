@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acts & Paul's Letters — Chronological Reading Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410; --parchment: #f5efe3; --parchment-dark: #ece3d0;
+    --gold: #b8860b; --gold-light: #d4a843; --rust: #8b3a1a; --olive: #5a6b3a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #2a1f14;
+    background-image: radial-gradient(ellipse at 20% 10%, #3d2b1a 0%, transparent 50%),
+                      radial-gradient(ellipse at 80% 90%, #1a1008 0%, transparent 50%);
+    min-height: 100vh;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--ink); padding: 2rem 1rem;
+  }
+  .page {
+    max-width: 780px; margin: 0 auto; background: var(--parchment);
+    border: 1px solid #c8b89a;
+    box-shadow: 0 0 0 6px #2a1f14, 0 0 0 8px #8b7355, 0 20px 60px rgba(0,0,0,0.6),
+                inset 0 0 80px rgba(184,134,11,0.04);
+    padding: 3rem 5rem 4rem; position: relative; overflow: hidden;
+  }
+  .page::before { content:''; position:absolute; left:3.5rem; top:0; bottom:0; width:1px;
+    background: linear-gradient(to bottom, transparent, #c8956080 20%, #c8956080 80%, transparent); }
+  .page::after  { content:''; position:absolute; right:3.5rem; top:0; bottom:0; width:1px;
+    background: linear-gradient(to bottom, transparent, #c8956080 20%, #c8956080 80%, transparent); }
+
+  header { text-align:center; margin-bottom:2rem; padding-bottom:1.5rem; border-bottom:1px solid #c8b89a; }
+  .header-ornament { font-size:1.2rem; color:var(--gold); letter-spacing:0.5em; margin-bottom:0.75rem; display:block; }
+  h1 { font-family:'Cinzel',serif; font-size:1.75rem; font-weight:600; color:var(--rust); line-height:1.2; letter-spacing:0.03em; margin-bottom:0.5rem; }
+  .subtitle { font-style:italic; font-size:1.05rem; color:#6b5a3e; font-weight:300; }
+
+  /* Email identity */
+  .email-entry { padding:1rem 1.25rem; background:rgba(184,134,11,0.05); border:1px solid #d4c4a8;
+    border-radius:4px; margin-bottom:1.5rem; }
+  .email-entry p { font-size:0.85rem; color:#5a4a32; font-style:italic; margin-bottom:0.6rem; }
+  .email-row { display:flex; gap:0.5rem; align-items:center; }
+  .email-input { flex:1; min-width:0; font-family:'Cormorant Garamond',Georgia,serif; font-size:0.9rem;
+    padding:0.35rem 0.6rem; border:1px solid #a08050; border-radius:3px;
+    background:var(--parchment); color:var(--ink); outline:none; }
+  .email-input:focus { border-color:var(--gold); }
+  .email-btn { font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:0.05em;
+    padding:0.38rem 0.9rem; background:var(--gold); color:var(--parchment);
+    border:none; border-radius:3px; cursor:pointer; white-space:nowrap; }
+  .email-btn:hover { background:var(--gold-light); }
+  .email-error { font-size:0.75rem; color:#a04030; margin-top:0.4rem; display:none; }
+
+  .email-status { display:none; align-items:center; gap:0.6rem; font-size:0.8rem;
+    color:#7a6040; font-style:italic; margin-bottom:1.5rem; flex-wrap:wrap; }
+  .email-status.visible { display:flex; }
+  .reading-as strong { font-style:normal; color:var(--ink); }
+  .change-btn { font-family:'Cormorant Garamond',Georgia,serif; font-size:0.78rem;
+    color:var(--gold); background:none; border:none; cursor:pointer;
+    text-decoration:underline; padding:0; }
+  .change-btn:hover { color:var(--rust); }
+  .save-indicator { font-size:0.72rem; font-style:normal; margin-left:auto; transition:color 0.3s; }
+
+  /* Progress */
+  .progress-bar-wrap { margin-bottom:1rem; display:flex; flex-direction:column; gap:0.35rem; }
+  .progress-label { display:flex; justify-content:space-between; font-size:0.78rem; color:#7a6040; font-style:italic; }
+  .progress-bar { height:4px; background:#d4c4a8; border-radius:2px; overflow:hidden; }
+  .progress-fill { height:100%; background:linear-gradient(to right,var(--gold),var(--gold-light));
+    border-radius:2px; transition:width 0.4s ease; width:0%; }
+  .status-bar { text-align:center; font-size:0.78rem; color:#8a7050; font-style:italic;
+    min-height:1.2rem; margin-bottom:1rem; }
+
+  /* App picker */
+  .app-picker { display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+    gap:0.5rem; margin-bottom:1.5rem; font-size:0.8rem; }
+  .app-picker .picker-label { color:#7a6040; font-style:italic; }
+  .app-picker .picker-opts { display:inline-flex; border:1px solid #c8b89a; border-radius:4px; overflow:hidden; }
+  .app-picker button { font-family:'Cormorant Garamond',Georgia,serif; font-size:0.8rem;
+    padding:0.25rem 0.7rem; background:transparent; color:#6b5a3e;
+    border:none; border-right:1px solid #c8b89a; cursor:pointer; transition:background 0.15s,color 0.15s; }
+  .app-picker button:last-child { border-right:none; }
+  .app-picker button:hover { background:rgba(184,134,11,0.08); }
+  .app-picker button.active { background:var(--gold); color:var(--parchment); }
+
+  .intro { font-size:0.9rem; color:#5a4a32; line-height:1.7; margin-bottom:2rem;
+    padding:1rem 1.25rem; border-left:3px solid var(--gold); background:rgba(184,134,11,0.05);
+    font-style:italic; }
+
+  /* Phases & days */
+  .phase { margin-bottom:2rem; }
+  .phase-header { display:flex; align-items:baseline; gap:0.75rem; margin-bottom:0.75rem;
+    padding-bottom:0.4rem; border-bottom:1px solid #d4c4a8; }
+  .phase-num { font-family:'Cinzel',serif; font-size:0.7rem; color:var(--gold); letter-spacing:0.1em; flex-shrink:0; }
+  .phase-title { font-family:'Cinzel',serif; font-size:0.95rem; color:var(--rust); font-weight:600; }
+  .phase-context { font-size:0.82rem; color:#7a6040; font-style:italic; margin-left:auto; flex-shrink:0; }
+  .days { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:0.3rem 1rem; }
+  .day { display:flex; flex-direction:column; padding:0.3rem 0 0.25rem;
+    border-bottom:1px dotted #d4c4a8; transition:background 0.15s; cursor:default; gap:0.2rem; }
+  .day:hover { background:rgba(184,134,11,0.06); }
+  .day.done .day-ref { text-decoration:line-through; color:#a08060; }
+  .day-date-row { display:flex; align-items:center; justify-content:space-between; gap:0.4rem; width:100%; }
+  .day-date { font-family:'Source Code Pro',monospace; font-size:0.62rem; color:#a08050;
+    letter-spacing:-0.05em; white-space:nowrap; flex-shrink:1; min-width:0; }
+  .day-row { display:flex; flex-direction:row; align-items:center; gap:0.5rem; }
+  .day-check { flex-shrink:0; width:0.85rem; height:0.85rem; appearance:none; -webkit-appearance:none;
+    border:1px solid #a08050; border-radius:2px; background:transparent; cursor:pointer; position:relative; }
+  .day-check:checked { background:var(--gold); border-color:var(--gold); }
+  .day-check:checked::after { content:''; position:absolute; left:0.15rem; top:0.05rem;
+    width:0.4rem; height:0.25rem; border-left:2px solid var(--parchment);
+    border-bottom:2px solid var(--parchment); transform:rotate(-45deg); }
+  .day-ref { font-size:0.9rem; color:var(--ink); font-weight:400; flex:1;
+    transition:color 0.2s,text-decoration 0.2s; text-decoration:none; }
+  a.day-ref:hover { color:var(--rust); text-decoration:underline;
+    text-decoration-color:var(--gold); text-underline-offset:2px; }
+  .book-tag { font-size:0.65rem; letter-spacing:0.06em; padding:0.1rem 0.35rem; border-radius:2px; flex-shrink:0; }
+  .tag-acts { background:#e8dcc8; color:#5a3a1a; }
+  .tag-paul { background:#dce8d4; color:#2a4a1a; }
+  .tag-prison { background:#d4dce8; color:#1a2a4a; }
+  .tag-pastoral { background:#e8d4dc; color:#4a1a2a; }
+
+  .total { text-align:center; margin-top:2rem; padding-top:1.5rem; border-top:1px solid #c8b89a;
+    font-size:0.85rem; color:#6b5a3e; font-style:italic; }
+  .total strong { font-family:'Cinzel',serif; font-size:1rem; color:var(--rust); display:block; margin-bottom:0.25rem; }
+  footer { text-align:center; margin-top:2rem; font-size:0.75rem; color:#a09070;
+    letter-spacing:0.05em; font-family:'Cinzel',serif; }
+
+  @media (max-width:600px) {
+    .page { padding:1.5rem 2.5rem 3rem; }
+    .page::before { left:1.5rem; } .page::after { right:1.5rem; }
+    h1 { font-size:1.4rem; }
+    .days { grid-template-columns:1fr 1fr; }
+    .phase-context { display:none; }
+  }
+  @media print { body { background:white; padding:0; } .page { box-shadow:none; border:none; max-width:100%; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <span class="header-ornament">✦ ✦ ✦</span>
+    <h1>Acts & Paul's Letters</h1>
+    <p class="subtitle">A Chronological Reading Plan</p>
+    <p class="subtitle">One Chapter Per Day</p>
+  </header>
+
+  <!-- Email entry (shown when no email is known) -->
+  <div id="email-entry" class="email-entry">
+    <p>Enter your email to save and sync your reading progress across devices.</p>
+    <div class="email-row">
+      <input type="email" id="email-input" class="email-input"
+             placeholder="you@example.com" autocomplete="email" autocapitalize="none">
+      <button id="email-btn" class="email-btn">Begin</button>
+    </div>
+    <div id="email-error" class="email-error">Please enter a valid email address.</div>
+  </div>
+
+  <!-- Email status (shown when email is known) -->
+  <div id="email-status" class="email-status">
+    <span class="reading-as">Reading as <strong id="email-display"></strong></span>
+    <button id="change-email" class="change-btn">change</button>
+    <span id="save-indicator" class="save-indicator"></span>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-label">
+      <span>Progress</span>
+      <span><span id="pace-label" style="font-style:italic;font-size:0.75rem;"></span><span id="progress-text">—</span></span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+  <div class="status-bar" id="status-bar"></div>
+
+  <div class="app-picker">
+    <span class="picker-label">Open readings in:</span>
+    <span class="picker-opts" id="app-picker"></span>
+  </div>
+
+  <p class="intro">
+    This plan reads Acts alongside Paul's letters in the order most scholars believe they were
+    written, placing each letter in the context of the missionary journey it accompanies.
+    Letters appear where Paul likely wrote them within the Acts narrative.
+  </p>
+
+  <div id="plan"></div>
+  <div class="total" id="total"></div>
+  <footer>✦ &nbsp; Sola Scriptura &nbsp; ✦</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+// ─── Supabase ────────────────────────────────────────────────────────────────
+const { createClient } = window.supabase;
+const db = createClient(
+  'https://lelzupgipgyiaxommudy.supabase.co',
+  'sb_publishable_a6iOR_nVp-HVExh_VSnIfw_tu8QBTtE'
+);
+
+// ─── Constants ───────────────────────────────────────────────────────────────
+const EMAIL_LS_KEY = 'reading-plan-email';
+const APP_LS_KEY   = 'reading-plan-app';
+const PLAN_ID      = 'acts-pauls-letters'; // unique per plan file
+const START_UTC    = Date.UTC(2026, 5, 1); // June 1 2026
+
+// Change these two to switch translation across both apps:
+const YV_VERSION  = 59;      // 59=ESV  111=NIV  1=KJV  116=NLT
+const BLB_VERSION = 'esv';   // 'esv'  'niv'  'kjv'  'nlt'  'nasb20'
+
+// ─── Plan data ───────────────────────────────────────────────────────────────
+const phases = [
+  { num:"I",   title:"The Early Church & First Journey",      context:"Acts 1–14", days:[
+    {ref:"Acts 1",tag:"acts"},{ref:"Acts 2",tag:"acts"},{ref:"Acts 3",tag:"acts"},{ref:"Acts 4",tag:"acts"},
+    {ref:"Acts 5",tag:"acts"},{ref:"Acts 6",tag:"acts"},{ref:"Acts 7",tag:"acts"},{ref:"Acts 8",tag:"acts"},
+    {ref:"Acts 9",tag:"acts"},{ref:"Acts 10",tag:"acts"},{ref:"Acts 11",tag:"acts"},{ref:"Acts 12",tag:"acts"},
+    {ref:"Acts 13",tag:"acts"},{ref:"Acts 14",tag:"acts"},
+  ]},
+  { num:"II",  title:"Galatians",                              context:"~AD 48–49, after 1st journey", days:[
+    {ref:"Galatians 1",tag:"paul"},{ref:"Galatians 2",tag:"paul"},{ref:"Galatians 3",tag:"paul"},
+    {ref:"Galatians 4",tag:"paul"},{ref:"Galatians 5",tag:"paul"},{ref:"Galatians 6",tag:"paul"},
+  ]},
+  { num:"III", title:"Jerusalem Council & Second Journey",     context:"Acts 15–17", days:[
+    {ref:"Acts 15",tag:"acts"},{ref:"Acts 16",tag:"acts"},{ref:"Acts 17",tag:"acts"},
+  ]},
+  { num:"IV",  title:"1 & 2 Thessalonians",                   context:"~AD 50–51, from Corinth", days:[
+    {ref:"1 Thessalonians 1",tag:"paul"},{ref:"1 Thessalonians 2",tag:"paul"},{ref:"1 Thessalonians 3",tag:"paul"},
+    {ref:"1 Thessalonians 4",tag:"paul"},{ref:"1 Thessalonians 5",tag:"paul"},
+    {ref:"2 Thessalonians 1",tag:"paul"},{ref:"2 Thessalonians 2",tag:"paul"},{ref:"2 Thessalonians 3",tag:"paul"},
+  ]},
+  { num:"V",   title:"Paul in Corinth & Ephesus",             context:"Acts 18–20", days:[
+    {ref:"Acts 18",tag:"acts"},{ref:"Acts 19",tag:"acts"},{ref:"Acts 20",tag:"acts"},
+  ]},
+  { num:"VI",  title:"1 Corinthians",                         context:"~AD 53–54, from Ephesus", days:[
+    {ref:"1 Corinthians 1",tag:"paul"},{ref:"1 Corinthians 2",tag:"paul"},{ref:"1 Corinthians 3",tag:"paul"},
+    {ref:"1 Corinthians 4",tag:"paul"},{ref:"1 Corinthians 5",tag:"paul"},{ref:"1 Corinthians 6",tag:"paul"},
+    {ref:"1 Corinthians 7",tag:"paul"},{ref:"1 Corinthians 8",tag:"paul"},{ref:"1 Corinthians 9",tag:"paul"},
+    {ref:"1 Corinthians 10",tag:"paul"},{ref:"1 Corinthians 11",tag:"paul"},{ref:"1 Corinthians 12",tag:"paul"},
+    {ref:"1 Corinthians 13",tag:"paul"},{ref:"1 Corinthians 14",tag:"paul"},{ref:"1 Corinthians 15",tag:"paul"},
+    {ref:"1 Corinthians 16",tag:"paul"},
+  ]},
+  { num:"VII", title:"2 Corinthians",                         context:"~AD 55–56, from Macedonia", days:[
+    {ref:"2 Corinthians 1",tag:"paul"},{ref:"2 Corinthians 2",tag:"paul"},{ref:"2 Corinthians 3",tag:"paul"},
+    {ref:"2 Corinthians 4",tag:"paul"},{ref:"2 Corinthians 5",tag:"paul"},{ref:"2 Corinthians 6",tag:"paul"},
+    {ref:"2 Corinthians 7",tag:"paul"},{ref:"2 Corinthians 8",tag:"paul"},{ref:"2 Corinthians 9",tag:"paul"},
+    {ref:"2 Corinthians 10",tag:"paul"},{ref:"2 Corinthians 11",tag:"paul"},{ref:"2 Corinthians 12",tag:"paul"},
+    {ref:"2 Corinthians 13",tag:"paul"},
+  ]},
+  { num:"VIII",title:"Romans",                                context:"~AD 57, from Corinth", days:[
+    {ref:"Romans 1",tag:"paul"},{ref:"Romans 2",tag:"paul"},{ref:"Romans 3",tag:"paul"},{ref:"Romans 4",tag:"paul"},
+    {ref:"Romans 5",tag:"paul"},{ref:"Romans 6",tag:"paul"},{ref:"Romans 7",tag:"paul"},{ref:"Romans 8",tag:"paul"},
+    {ref:"Romans 9",tag:"paul"},{ref:"Romans 10",tag:"paul"},{ref:"Romans 11",tag:"paul"},{ref:"Romans 12",tag:"paul"},
+    {ref:"Romans 13",tag:"paul"},{ref:"Romans 14",tag:"paul"},{ref:"Romans 15",tag:"paul"},{ref:"Romans 16",tag:"paul"},
+  ]},
+  { num:"IX",  title:"Arrest, Trials & Journey to Rome",      context:"Acts 21–28", days:[
+    {ref:"Acts 21",tag:"acts"},{ref:"Acts 22",tag:"acts"},{ref:"Acts 23",tag:"acts"},{ref:"Acts 24",tag:"acts"},
+    {ref:"Acts 25",tag:"acts"},{ref:"Acts 26",tag:"acts"},{ref:"Acts 27",tag:"acts"},{ref:"Acts 28",tag:"acts"},
+  ]},
+  { num:"X",   title:"Prison Epistles",                       context:"~AD 60–62, from Rome", days:[
+    {ref:"Philemon 1",tag:"prison"},
+    {ref:"Colossians 1",tag:"prison"},{ref:"Colossians 2",tag:"prison"},{ref:"Colossians 3",tag:"prison"},{ref:"Colossians 4",tag:"prison"},
+    {ref:"Ephesians 1",tag:"prison"},{ref:"Ephesians 2",tag:"prison"},{ref:"Ephesians 3",tag:"prison"},
+    {ref:"Ephesians 4",tag:"prison"},{ref:"Ephesians 5",tag:"prison"},{ref:"Ephesians 6",tag:"prison"},
+    {ref:"Philippians 1",tag:"prison"},{ref:"Philippians 2",tag:"prison"},{ref:"Philippians 3",tag:"prison"},{ref:"Philippians 4",tag:"prison"},
+  ]},
+  { num:"XI",  title:"Pastoral Epistles",                     context:"~AD 62–67, after Roman imprisonment", days:[
+    {ref:"1 Timothy 1",tag:"pastoral"},{ref:"1 Timothy 2",tag:"pastoral"},{ref:"1 Timothy 3",tag:"pastoral"},
+    {ref:"1 Timothy 4",tag:"pastoral"},{ref:"1 Timothy 5",tag:"pastoral"},{ref:"1 Timothy 6",tag:"pastoral"},
+    {ref:"Titus 1",tag:"pastoral"},{ref:"Titus 2",tag:"pastoral"},{ref:"Titus 3",tag:"pastoral"},
+    {ref:"2 Timothy 1",tag:"pastoral"},{ref:"2 Timothy 2",tag:"pastoral"},{ref:"2 Timothy 3",tag:"pastoral"},{ref:"2 Timothy 4",tag:"pastoral"},
+  ]},
+];
+
+const tagLabels = { acts:'Acts', paul:'Paul', prison:'Prison', pastoral:'Past.' };
+const totalDays = phases.reduce((s,p) => s + p.days.length, 0);
+
+// ─── Bible app link config ────────────────────────────────────────────────────
+const bookCodes = {
+  'Acts':            { usfm:'ACT', blb:'act' },
+  'Romans':          { usfm:'ROM', blb:'rom' },
+  '1 Corinthians':   { usfm:'1CO', blb:'1co' },
+  '2 Corinthians':   { usfm:'2CO', blb:'2co' },
+  'Galatians':       { usfm:'GAL', blb:'gal' },
+  'Ephesians':       { usfm:'EPH', blb:'eph' },
+  'Philippians':     { usfm:'PHP', blb:'phl' },
+  'Colossians':      { usfm:'COL', blb:'col' },
+  '1 Thessalonians': { usfm:'1TH', blb:'1th' },
+  '2 Thessalonians': { usfm:'2TH', blb:'2th' },
+  '1 Timothy':       { usfm:'1TI', blb:'1ti' },
+  '2 Timothy':       { usfm:'2TI', blb:'2ti' },
+  'Titus':           { usfm:'TIT', blb:'tit' },
+  'Philemon':        { usfm:'PHM', blb:'phm' },
+};
+const apps = {
+  youversion: { label:'YouVersion',      web:true  },
+  olivetree:  { label:'Olive Tree',      web:false },
+  blb:        { label:'Blue Letter Bible', web:true },
+};
+
+function parseRef(ref) { const i = ref.lastIndexOf(' '); return { book:ref.slice(0,i), chapter:ref.slice(i+1) }; }
+function buildUrl(ref, app) {
+  const { book, chapter } = parseRef(ref);
+  const c = bookCodes[book]; if (!c) return null;
+  if (app === 'youversion') return `https://www.bible.com/bible/${YV_VERSION}/${c.usfm}.${chapter}`;
+  if (app === 'blb')        return `https://www.blueletterbible.org/${BLB_VERSION}/${c.blb}/${chapter}/`;
+  if (app === 'olivetree')  return `olivetree://bible/${encodeURIComponent(book.toLowerCase())}.${chapter}`;
+  return null;
+}
+function applyAppLinks(app) {
+  const web = apps[app]?.web;
+  document.querySelectorAll('a.day-ref').forEach(a => {
+    const url = buildUrl(a.dataset.ref, app);
+    if (!url) return;
+    a.href = url;
+    if (web) { a.target='_blank'; a.rel='noopener'; }
+    else { a.removeAttribute('target'); a.removeAttribute('rel'); }
+  });
+}
+function renderAppPicker(current) {
+  const wrap = document.getElementById('app-picker');
+  wrap.innerHTML = '';
+  Object.keys(apps).forEach(key => {
+    const b = document.createElement('button');
+    b.textContent = apps[key].label;
+    if (key === current) b.classList.add('active');
+    b.addEventListener('click', () => {
+      wrap.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      try { localStorage.setItem(APP_LS_KEY, key); } catch {}
+      applyAppLinks(key);
+    });
+    wrap.appendChild(b);
+  });
+}
+
+// ─── Application state ───────────────────────────────────────────────────────
+let currentEmail = null;
+let currentState = {};
+
+// ─── Email helpers ───────────────────────────────────────────────────────────
+function getInitialEmail() {
+  const p = new URLSearchParams(window.location.search).get('u');
+  if (p && p.includes('@')) return p.toLowerCase().trim();
+  try { const ls = localStorage.getItem(EMAIL_LS_KEY); if (ls) return ls; } catch {}
+  return null;
+}
+function persistEmail(email) {
+  try { localStorage.setItem(EMAIL_LS_KEY, email); } catch {}
+  const u = new URL(window.location.href);
+  u.searchParams.set('u', email);
+  history.replaceState({}, '', u.toString());
+}
+function clearEmail() {
+  currentEmail = null;
+  try { localStorage.removeItem(EMAIL_LS_KEY); } catch {}
+  const u = new URL(window.location.href);
+  u.searchParams.delete('u');
+  history.replaceState({}, '', u.toString());
+}
+function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+// ─── Supabase I/O ─────────────────────────────────────────────────────────────
+async function loadFromCloud(email) {
+  try {
+    const { data, error } = await db
+      .from('reading_progress').select('data').eq('user_key', email).eq('plan', PLAN_ID).maybeSingle();
+    if (error) throw error;
+    return data?.data ?? {};
+  } catch (e) {
+    console.error('Load failed:', e);
+    return null;
+  }
+}
+async function saveToCloud(email, state) {
+  try {
+    const { error } = await db.from('reading_progress').upsert(
+      { user_key: email, plan: PLAN_ID, data: state, updated_at: new Date().toISOString() },
+      { onConflict: 'user_key, plan' }
+    );
+    if (error) throw error;
+    return true;
+  } catch (e) {
+    console.error('Save failed:', e);
+    return false;
+  }
+}
+
+// ─── Save indicator & debounce ────────────────────────────────────────────────
+let saveTimer, clearIndicatorTimer;
+function showSaveIndicator(msg, isErr = false) {
+  const el = document.getElementById('save-indicator');
+  if (!el) return;
+  el.textContent = msg;
+  el.style.color = isErr ? '#a04030' : '#4a7040';
+  clearTimeout(clearIndicatorTimer);
+  if (!isErr) clearIndicatorTimer = setTimeout(() => { el.textContent = ''; }, 3000);
+}
+function scheduleSave() {
+  if (!currentEmail) return;
+  showSaveIndicator('Saving…');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    const ok = await saveToCloud(currentEmail, currentState);
+    showSaveIndicator(ok ? '✓ Saved' : '⚠ Couldn\'t save', !ok);
+  }, 600);
+}
+
+// ─── Progress display ─────────────────────────────────────────────────────────
+function updateProgress() {
+  const done = Object.values(currentState).filter(Boolean).length;
+  const pct  = Math.round((done / totalDays) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${done} of ${totalDays} days (${pct}%)`;
+
+  const now = new Date();
+  const todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const todayDayNum = Math.floor((todayUTC - START_UTC) / 86400000) + 1;
+  const expectedByNow    = Math.max(0, todayDayNum - 1);
+  const currentDayTarget = Math.max(0, todayDayNum);
+  const behind = Math.max(0, expectedByNow - done);
+  const ahead  = Math.max(0, done - currentDayTarget);
+
+  const paceEl = document.getElementById('pace-label');
+  if (done < totalDays && (behind > 0 || ahead > 0)) {
+    const n = behind > 0 ? behind : ahead;
+    paceEl.textContent = `${n} day${n !== 1 ? 's' : ''} ${behind > 0 ? 'behind' : 'ahead'}\u2002\u00b7\u2002`;
+    paceEl.style.color = behind > 0 ? '#a04030' : '#4a7040';
+  } else {
+    paceEl.textContent = '';
+  }
+
+  const remaining = totalDays - done;
+  document.getElementById('status-bar').textContent =
+    done === 0     ? "Begin your journey through Acts and Paul's letters." :
+    done === totalDays ? '\u2726 Completed \u2014 well done, good and faithful reader. \u2726' :
+                    `${remaining} day${remaining !== 1 ? 's' : ''} remaining`;
+}
+
+// ─── Apply loaded state to checkboxes ────────────────────────────────────────
+function applyState(state) {
+  currentState = state;
+  document.querySelectorAll('.day-check').forEach(cb => {
+    const checked = !!state[cb.dataset.key];
+    cb.checked = checked;
+    cb.closest('.day').classList.toggle('done', checked);
+  });
+  updateProgress();
+}
+
+// ─── Day date label ──────────────────────────────────────────────────────────
+function dayDate(n) {
+  const d = new Date(Date.UTC(2026, 5, n)); // June n, 2026 (n is 1-indexed)
+  return d.toLocaleDateString('en-US', { month:'short', day:'numeric', timeZone:'UTC' });
+}
+
+// ─── Email UI ─────────────────────────────────────────────────────────────────
+function showEmailEntry() {
+  document.getElementById('email-entry').style.display = '';
+  document.getElementById('email-status').classList.remove('visible');
+}
+function showEmailStatus(email) {
+  document.getElementById('email-entry').style.display = 'none';
+  document.getElementById('email-display').textContent = email;
+  document.getElementById('email-status').classList.add('visible');
+}
+
+// ─── Render plan structure ────────────────────────────────────────────────────
+function renderPlan() {
+  const planEl = document.getElementById('plan');
+  planEl.innerHTML = '';
+  let dayCounter = 1;
+  phases.forEach(phase => {
+    const section = document.createElement('div');
+    section.className = 'phase';
+    section.innerHTML = `
+      <div class="phase-header">
+        <span class="phase-num">PHASE ${phase.num}</span>
+        <span class="phase-title">${phase.title}</span>
+        <span class="phase-context">${phase.context}</span>
+      </div>
+      <div class="days" id="phase-days-${phase.num}"></div>`;
+    planEl.appendChild(section);
+    const daysEl = section.querySelector(`#phase-days-${phase.num}`);
+    phase.days.forEach(d => {
+      const key = 'day-' + dayCounter;
+      const div = document.createElement('div');
+      div.className = 'day';
+      div.innerHTML =
+        `<div class="day-date-row">
+           <span class="day-date">${dayDate(dayCounter)} \u00b7 Day ${dayCounter}</span>
+           <span class="book-tag tag-${d.tag}">${tagLabels[d.tag]}</span>
+         </div>
+         <div class="day-row">
+           <input type="checkbox" class="day-check" data-key="${key}">
+           <a class="day-ref" data-ref="${d.ref}">${d.ref}</a>
+         </div>`;
+      div.querySelector('.day-check').addEventListener('change', e => {
+        currentState[key] = e.target.checked;
+        div.classList.toggle('done', e.target.checked);
+        updateProgress();
+        scheduleSave();
+      });
+      daysEl.appendChild(div);
+      dayCounter++;
+    });
+  });
+  document.getElementById('total').innerHTML =
+    `<strong>${totalDays} Days Total</strong>` +
+    'Acts (28 ch.) \u00b7 Galatians \u00b7 1\u20132 Thessalonians \u00b7 1\u20132 Corinthians \u00b7 Romans \u00b7 ' +
+    'Philemon \u00b7 Colossians \u00b7 Ephesians \u00b7 Philippians \u00b7 1 Timothy \u00b7 Titus \u00b7 2 Timothy';
+}
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+async function init() {
+  // Render plan structure and app picker immediately
+  renderPlan();
+  const savedApp = (() => { try { return localStorage.getItem(APP_LS_KEY) || 'youversion'; } catch { return 'youversion'; } })();
+  renderAppPicker(savedApp);
+  applyAppLinks(savedApp);
+
+  // Email identity
+  const email = getInitialEmail();
+  if (email) {
+    currentEmail = email;
+    persistEmail(email);
+    showEmailStatus(email);
+    document.getElementById('status-bar').textContent = 'Loading your progress…';
+    const cloudState = await loadFromCloud(email);
+    if (cloudState !== null) {
+      applyState(cloudState);
+    } else {
+      applyState({});
+      showSaveIndicator('⚠ Couldn\'t reach server', true);
+      document.getElementById('status-bar').textContent = 'Could not load progress — check your connection.';
+    }
+  } else {
+    showEmailEntry();
+    updateProgress();
+  }
+
+  // Email form submit
+  const doEmailSubmit = async () => {
+    const raw = document.getElementById('email-input').value.trim().toLowerCase();
+    const errEl = document.getElementById('email-error');
+    if (!isValidEmail(raw)) { errEl.style.display = 'block'; return; }
+    errEl.style.display = 'none';
+    currentEmail = raw;
+    persistEmail(raw);
+    showEmailStatus(raw);
+    document.getElementById('status-bar').textContent = 'Loading your progress…';
+    const cloudState = await loadFromCloud(raw);
+    if (cloudState !== null) {
+      applyState(cloudState);
+    } else {
+      applyState({});
+      showSaveIndicator('⚠ Couldn\'t reach server', true);
+    }
+  };
+  document.getElementById('email-btn').addEventListener('click', doEmailSubmit);
+  document.getElementById('email-input').addEventListener('keydown', e => { if (e.key === 'Enter') doEmailSubmit(); });
+
+  // Change email
+  document.getElementById('change-email').addEventListener('click', () => {
+    clearEmail();
+    currentState = {};
+    applyState({});
+    showEmailEntry();
+    document.getElementById('email-input').value = '';
+    document.getElementById('save-indicator').textContent = '';
+  });
+}
+
+init();
+</script>
+</body>
+</html>
